@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Stock balance (only qty &gt; 0)</h4>
+{% if rows %}
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead><tr><th>Product</th><th>Location</th><th>Qty</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.product_name }} ({{ r.product_id }})</td>
+            <td>{{ r.location_name }} ({{ r.location_id }})</td>
+            <td>{{ r.balance }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">No stock balances to show (all zero).</p>
+{% endif %}
+{% endblock %}

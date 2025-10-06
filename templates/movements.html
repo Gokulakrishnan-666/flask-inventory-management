@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-2">
+  <h4>Movements</h4>
+  <div>
+    <a class="btn btn-success" href="{{ url_for('add_movement') }}">Record Movement</a>
+  </div>
+</div>
+
+{% if moves %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light"><tr><th>Time</th><th>Product</th><th>From</th><th>To</th><th>Qty</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for m in moves %}
+        <tr>
+          <td>{{ m.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td>{{ m.product.name }} ({{ m.product_id }})</td>
+          <td>{{ m.from_loc.name if m.from_loc else '-' }}</td>
+          <td>{{ m.to_loc.name if m.to_loc else '-' }}</td>
+          <td>{{ m.qty }}</td>
+          <td>
+            <form method="post" action="{{ url_for('delete_movement', mid=m.id) }}" style="display:inline" onsubmit="return confirm('Delete movement?');">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">No movements recorded. <a href="{{ url_for('add_movement') }}">Record one</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">{{ action }} location</h5>
+    <form method="post">
+      {% if action=='Add' %}
+      <div class="mb-3">
+        <label class="form-label">Location ID (e.g. L001)</label>
+        <input class="form-control" name="id" required>
+      </div>
+      {% endif %}
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input class="form-control" name="name" value="{{ location.name if location is defined else '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input class="form-control" name="address" value="{{ location.address if location is defined else '' }}">
+      </div>
+      <button class="btn btn-primary">{{ action }}</button>
+      <a class="btn btn-link" href="{{ url_for('locations') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
